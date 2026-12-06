@@ -1,0 +1,3 @@
+module.exports=[90833,a=>{"use strict";var b=a.i(92277);let c={name:"check",size:24,node:[["path",{d:"M20 6 9 17l-5-5",key:"1gmf2c"}]]};c.node;let d=(0,b.f)(c);a.s(["f",0,d],90833)},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__07u6pyvr94g_3._.js.map

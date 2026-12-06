@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
+
+  /* Exact brand palette extracted from supplied KVN INTERIOR artwork */
+  --color-navy: #012549;
+  --color-navy-deep: #001b36;
+  --color-gold: #c68401;
+  --color-gold-ink: #9a6500;
+  --color-gold-light: #f0b429;
+  --color-alabaster: #faf8f5;
+  --color-surface: #f4f5f7;
+  --color-border: #e2e5ea;
+  --color-ink: #141920;
+  --color-muted: #4b5563;
+}
+
+@layer base {
+  html {
+    background-color: #faf8f5;
+    color: #141920;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #faf8f5;
+    color: #141920;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #012549;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c68401;
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Native CSS Scroll-Driven Depth & Route Continuity (Chrome Modern Web Guidance) */
+@keyframes kvn-page-enter {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kvn-scroll-image-scale {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes kvn-scroll-card-glide {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kvn-route-enter {
+    animation: kvn-page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .kvn-scroll-depth {
+      animation: kvn-scroll-image-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .kvn-scroll-parallax {
+      animation: kvn-scroll-card-glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,11 @@
+# Decision Log — KVN Interiors
+
+| ID | Date | Decision | Reason & Trade-off |
+|---|---|---|---|
+| **DL-01** | 2026-12-06 | Adopt `#012549` (sampled logo Navy) and `#C68401` (sampled logo Gold) as exact primary/secondary palette tokens, with `#9A6500` for accessible gold text on light surfaces | Directly extracted from supplied `KVN INTERIOR` artwork (`1024x341`) and verified for WCAG AA contrast on `#FFFFFF` and `#FAF8F5`. |
+| **DL-02** | 2026-12-06 | Render header on crisp `#FFFFFF` ground and footer logo inside a crisp `#FFFFFF` architectural emblem plate | Supplied logo is an RGB JPEG on white; preserving exact artwork without recolouring or edge artifacts requires placing it on true white surfaces. |
+| **DL-03** | 2026-12-06 | Adopt editorial asymmetric layouts, room-by-room narrative sequencing, and restrained typography from Phase 2 luxury interior & architectural uPVC research, while rejecting blueprint sliders, configurators, and invented technical specs | Aligns contemporary visual storytelling best practices with Sections 16–17 exclusions and brand honesty constraints. |
+| **DL-04** | 2026-12-06 | Generate local high-resolution illustrative architectural photography & character visuals in `public/images/` and explicitly mark them as illustrative placeholders | Eliminates broken external stock URLs while honoring the rule never to present stock/generated imagery as completed KVN client work. |
+| **DL-05** | 2026-12-06 | Implement Homepage Section 5 ("Authentic Customer Testimonials") as a transparent "Verified Client Stories — Publishing Upon Client Permission" editorial band | Resolves the tension between Section 9.1 (section order includes Section 5) and Sections 4, 16, 17 (strict prohibition on fabricated testimonials). |
+| **DL-06** | 2026-12-06 | Defer reference image upload in `/contact` enquiry form | Section 14 requires an "approved secure upload implementation" (object storage, malware/MIME verification); deferring prevents unapproved third-party storage or insecure local disk uploads. |
+| **DL-07** | 2026-12-06 | Synthesize original ambient acoustic soundscape via Web Audio API (muted by default) rather than embedding external audio files | Guarantees zero copyright/licensing ambiguity and zero autoplay disruption. |
