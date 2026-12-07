@@ -11,8 +11,8 @@ export function TestimonialsBand() {
         <div className="bg-[#FAF8F5] border border-[#E2E5EA] rounded-sm p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <SectionHeading
-              title="Direct Studio Trust, Zero Guesswork"
-              subtitle="Visit our Coimbatore studio in person to examine materials, inspect uPVC finishes, and plan your project with clarity."
+              title="Inspect Finishes & Window Samples in Person"
+              subtitle="Visit our Marudhamalai Adivaram studio in Coimbatore to examine laminates, timber veneers, and uPVC profile corners before finalizing your order."
             />
           </div>
 

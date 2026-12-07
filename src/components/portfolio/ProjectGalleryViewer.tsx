@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { MediaAsset } from "@/data/media";
@@ -19,6 +20,13 @@ export function ProjectGalleryViewer({
 
   const activeImage = images[activeIndex] ?? images[0];
 
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+    window.requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+    });
+  };
+
   useEffect(() => {
     if (!lightboxOpen) {
       document.body.style.overflow = "";
@@ -26,12 +34,14 @@ export function ProjectGalleryViewer({
     }
 
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setLightboxOpen(false);
-        triggerRef.current?.focus();
+        event.preventDefault();
+        closeLightbox();
       } else if (event.key === "ArrowRight") {
         setActiveIndex((prev) => (prev + 1) % images.length);
       } else if (event.key === "ArrowLeft") {
@@ -39,14 +49,82 @@ export function ProjectGalleryViewer({
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, true);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onKeyDown, true);
     };
   }, [lightboxOpen, images.length]);
 
   if (!activeImage) return null;
+
+  const modalNode =
+    lightboxOpen && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${projectTitle} fullscreen gallery`}
+            className="fixed inset-0 z-50 h-dvh w-screen bg-[#012549]/95 flex flex-col justify-between p-4 md:p-8"
+          >
+            <div className="flex items-center justify-between text-white shrink-0">
+              <span className="text-sm font-medium text-white/90">
+                {projectTitle} — Frame {activeIndex + 1} of {images.length}
+              </span>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                aria-label="Close fullscreen gallery"
+                onClick={closeLightbox}
+                className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 border border-white/25 rounded-sm text-white text-xs font-medium hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+                <span>Close</span>
+              </button>
+            </div>
+
+            <div className="relative flex-1 min-h-0 my-4 w-full max-w-6xl mx-auto">
+              <Image
+                src={activeImage.src}
+                alt={activeImage.alt}
+                fill
+                sizes="100vw"
+                className="object-contain"
+              />
+            </div>
+
+            {images.length > 1 ? (
+              <div className="flex items-center justify-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() =>
+                    setActiveIndex(
+                      (prev) => (prev - 1 + images.length) % images.length
+                    )
+                  }
+                  className="min-h-[44px] px-5 inline-flex items-center gap-1.5 border border-white/25 rounded-sm text-white text-sm hover:bg-white/10 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  <span>Previous</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() =>
+                    setActiveIndex((prev) => (prev + 1) % images.length)
+                  }
+                  className="min-h-[44px] px-5 inline-flex items-center gap-1.5 border border-white/25 rounded-sm text-white text-sm hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            ) : null}
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <div className="space-y-4">
@@ -108,72 +186,7 @@ export function ProjectGalleryViewer({
         </div>
       ) : null}
 
-      {/* Accessible Lightbox Modal */}
-      {lightboxOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${projectTitle} fullscreen gallery`}
-          className="fixed inset-0 z-50 bg-[#012549]/95 flex flex-col justify-between p-4 md:p-8"
-        >
-          <div className="flex items-center justify-between text-white">
-            <span className="text-sm font-medium text-white/90">
-              {projectTitle} — Frame {activeIndex + 1} of {images.length}
-            </span>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              aria-label="Close fullscreen gallery"
-              onClick={() => {
-                setLightboxOpen(false);
-                triggerRef.current?.focus();
-              }}
-              className="w-11 h-11 inline-flex items-center justify-center border border-white/25 rounded-sm text-white hover:bg-white/10"
-            >
-              <X className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="relative flex-1 my-4 w-full max-w-6xl mx-auto">
-            <Image
-              src={activeImage.src}
-              alt={activeImage.alt}
-              fill
-              sizes="100vw"
-              className="object-contain"
-            />
-          </div>
-
-          {images.length > 1 ? (
-            <div className="flex items-center justify-center gap-3">
-              <button
-                type="button"
-                aria-label="Previous image"
-                onClick={() =>
-                  setActiveIndex(
-                    (prev) => (prev - 1 + images.length) % images.length
-                  )
-                }
-                className="min-h-[44px] px-5 inline-flex items-center gap-1.5 border border-white/25 rounded-sm text-white text-sm hover:bg-white/10"
-              >
-                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Previous</span>
-              </button>
-              <button
-                type="button"
-                aria-label="Next image"
-                onClick={() =>
-                  setActiveIndex((prev) => (prev + 1) % images.length)
-                }
-                className="min-h-[44px] px-5 inline-flex items-center gap-1.5 border border-white/25 rounded-sm text-white text-sm hover:bg-white/10"
-              >
-                <span>Next</span>
-                <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
+      {modalNode}
     </div>
   );
 }

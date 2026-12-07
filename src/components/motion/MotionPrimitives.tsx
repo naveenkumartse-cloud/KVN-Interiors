@@ -54,6 +54,8 @@ interface RevealConfig {
   threshold: number;
 }
 
+const PRE_ENTRY_MARGIN_PX = 140;
+
 function useScrollRevealRef({
   mode,
   delayMs,
@@ -80,57 +82,84 @@ function useScrollRevealRef({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.94) {
+    // Already inside or within 140px below the fold: keep visible immediately
+    if (rect.top <= window.innerHeight + PRE_ENTRY_MARGIN_PX) {
       resetStyles();
       return;
     }
 
+    const clampedDelay = Math.min(Math.max(0, delayMs), 90);
+
     if (mode === "text") {
       el.style.opacity = "0";
-      el.style.transform = `translate3d(0, ${distancePx}px, 0)`;
+      el.style.transform = `translate3d(0, ${Math.min(distancePx, 14)}px, 0)`;
     } else if (mode === "image") {
-      el.style.opacity = "0.08";
-      el.style.clipPath = "inset(6% 0% 0% 0%)";
-      el.style.transform = "scale(1.035)";
+      // Never dim photos to nearly invisible (0.72 floor prevents blank cards if transition is mid-flight)
+      el.style.opacity = "0.72";
+      el.style.clipPath = "inset(3% 0% 0% 0%)";
+      el.style.transform = "scale(1.02)";
     } else {
       el.style.transform = "scaleX(0)";
     }
 
     const show = () => {
       if (mode === "text") {
-        el.style.transition = `opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 680ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`;
+        el.style.transition = `opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) ${clampedDelay}ms, transform 440ms cubic-bezier(0.22, 1, 0.36, 1) ${clampedDelay}ms`;
         el.style.opacity = "1";
         el.style.transform = "translate3d(0, 0, 0)";
       } else if (mode === "image") {
-        el.style.transition = `opacity 820ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, clip-path 820ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 850ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`;
+        el.style.transition = `opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) ${clampedDelay}ms, clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1) ${clampedDelay}ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${clampedDelay}ms`;
         el.style.opacity = "1";
         el.style.clipPath = "inset(0% 0% 0% 0%)";
         el.style.transform = "scale(1)";
       } else {
-        el.style.transition = `transform 720ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`;
+        el.style.transition = `transform 480ms cubic-bezier(0.22, 1, 0.36, 1) ${clampedDelay}ms`;
         el.style.transform = "scaleX(1)";
+      }
+    };
+
+    let revealed = false;
+    const triggerReveal = () => {
+      if (revealed) return;
+      revealed = true;
+      observer.disconnect();
+      window.removeEventListener("scroll", checkVisible);
+      window.removeEventListener("resize", checkVisible);
+      window.requestAnimationFrame(show);
+    };
+
+    const checkVisible = () => {
+      if (el.getBoundingClientRect().top <= window.innerHeight + PRE_ENTRY_MARGIN_PX) {
+        triggerReveal();
       }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            window.requestAnimationFrame(show);
-            observer.disconnect();
+          if (
+            entry.isIntersecting ||
+            entry.boundingClientRect.top <= window.innerHeight + PRE_ENTRY_MARGIN_PX
+          ) {
+            triggerReveal();
             break;
           }
         }
       },
       {
         threshold,
-        rootMargin: "0px 0px -32px 0px",
+        rootMargin: `0px 0px ${PRE_ENTRY_MARGIN_PX}px 0px`,
       }
     );
 
     observer.observe(el);
+    window.addEventListener("scroll", checkVisible, { passive: true });
+    window.addEventListener("resize", checkVisible, { passive: true });
+
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", checkVisible);
+      window.removeEventListener("resize", checkVisible);
       resetStyles();
     };
   }, [delayMs, distancePx, mode, reducedMotion, threshold]);
@@ -141,7 +170,7 @@ function useScrollRevealRef({
 export function RevealText({
   children,
   delayMs = 0,
-  distancePx = 16,
+  distancePx = 12,
   className = "",
 }: {
   children: ReactNode;
@@ -153,7 +182,7 @@ export function RevealText({
     mode: "text",
     delayMs,
     distancePx,
-    threshold: 0.1,
+    threshold: 0,
   });
 
   return (
@@ -166,7 +195,7 @@ export function RevealText({
 export function RevealStaggerItem({
   children,
   index = 0,
-  stepMs = 75,
+  stepMs = 45,
   className = "",
 }: {
   children: ReactNode;
@@ -176,8 +205,8 @@ export function RevealStaggerItem({
 }) {
   return (
     <RevealText
-      delayMs={Math.min(index, 6) * stepMs}
-      distancePx={18}
+      delayMs={Math.min(index, 3) * stepMs}
+      distancePx={12}
       className={className}
     >
       {children}
@@ -196,7 +225,7 @@ export function HairlineReveal({
     mode: "hairline",
     delayMs: 0,
     distancePx: 0,
-    threshold: 0.1,
+    threshold: 0,
   });
 
   return (
@@ -212,11 +241,11 @@ export function HairlineReveal({
 }
 
 /**
- * Editorial masked image reveal + native scroll-driven subtle architectural depth.
+ * Editorial subtle masked image reveal paired with scroll depth.
  */
 export function ImageReveal({
   children,
-  delayMs = 60,
+  delayMs = 20,
   className = "",
   withScrollDepth = true,
 }: {
@@ -229,7 +258,7 @@ export function ImageReveal({
     mode: "image",
     delayMs,
     distancePx: 0,
-    threshold: 0.12,
+    threshold: 0,
   });
 
   return (

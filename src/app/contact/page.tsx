@@ -38,7 +38,7 @@ export default async function ContactPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Verified Contact Sidebar */}
-          <RevealText className="lg:col-span-4 space-y-6">
+          <RevealText className="lg:col-span-4 lg:order-1 space-y-6">
             <aside className="space-y-6">
               <div className="bg-[#FFFFFF] border border-[#E2E5EA] rounded-sm p-5 space-y-1.5">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6500]">
@@ -135,8 +135,8 @@ export default async function ContactPage({
             </aside>
           </RevealText>
 
-          {/* Smart Conditional Form */}
-          <div className="lg:col-span-8">
+          {/* Smart Conditional Form — prioritized first on mobile */}
+          <div className="lg:col-span-8 order-first lg:order-2">
             <EnquiryForm key={initialService} initialService={initialService} />
           </div>
         </div>

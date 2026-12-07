@@ -127,7 +127,7 @@ export default function UpvcWindowsDoorsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {UPVC_TYPOLOGIES.map((item, idx) => (
-              <RevealStaggerItem key={item.title} index={idx} stepMs={60}>
+              <RevealStaggerItem key={item.title} index={idx} stepMs={45}>
                 <div className="bg-[#FAF8F5] border border-[#E2E5EA] rounded-sm p-6 md:p-8 space-y-2.5 h-full">
                   <div className="flex items-start gap-2.5">
                     <Check
@@ -144,6 +144,35 @@ export default function UpvcWindowsDoorsPage() {
                 </div>
               </RevealStaggerItem>
             ))}
+          </div>
+
+          <div className="bg-[#012549] text-white rounded-sm p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#F0B429]">
+                Before You Enquire
+              </span>
+              <h3 className="font-display text-xl text-white mt-1">
+                What Helps Prepare an Accurate Quote
+              </h3>
+            </div>
+            <ul className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-white/85">
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#F0B429] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Whether the project is a new construction or existing frame replacement</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#F0B429] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Approximate number of window or balcony door openings</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#F0B429] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Preference for sliding space-saving sashes or hinged casement bays</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#F0B429] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Your Coimbatore site neighbourhood for site measurement scheduling</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

@@ -8,7 +8,7 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#012549] text-white border-t border-[#012549]">
+    <footer className="bg-[#012549] text-white border-t border-[#012549] pb-20 lg:pb-0">
       <div className="max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 py-14 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Brand Plate & Studio Identity */}
@@ -131,7 +131,7 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Legal Line */}
-        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/70 pb-24 lg:pb-0">
+        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/70">
           <p>
             © {currentYear} {BUSINESS.name}. All rights reserved.
           </p>

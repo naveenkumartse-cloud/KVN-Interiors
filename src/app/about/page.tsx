@@ -5,7 +5,6 @@ import { ArrowRight, Check, Clock, MapPin, Phone } from "lucide-react";
 import {
   BUSINESS,
   CONFIRMED_CAPABILITIES,
-  WORKING_PROCESS,
   buildWhatsAppHref,
 } from "@/data/business";
 import { SITE_MEDIA } from "@/data/media";
@@ -98,61 +97,118 @@ export default function AboutPage() {
       </section>
 
       {/* Confirmed Capabilities */}
-      <section className="bg-[#FAF8F5] py-16 md:py-24">
+      <section className="bg-[#FAF8F5] py-16 md:py-24 border-b border-[#E2E5EA]">
         <div className="max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 space-y-12">
           <SectionHeading
-            title="Studio Capabilities"
-            subtitle="Practical services spanning homes and small commercial spaces."
+            title="Interiors & Renovation Capabilities"
+            subtitle="Six coordinated interior disciplines shaped around homes and small commercial spaces."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CONFIRMED_CAPABILITIES.map((cap, idx) => (
-              <RevealStaggerItem key={cap.id} index={idx} stepMs={55}>
-                <div className="bg-[#FFFFFF] border border-[#E2E5EA] rounded-sm p-6 space-y-2.5 h-full">
-                  <div className="flex items-center gap-2.5">
-                    <Check
-                      className="w-4 h-4 text-[#C68401] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display text-xl text-[#012549]">
-                      {cap.title}
-                    </h3>
+            {CONFIRMED_CAPABILITIES.filter((cap) => cap.category !== "upvc").map(
+              (cap, idx) => (
+                <RevealStaggerItem key={cap.id} index={idx} stepMs={45}>
+                  <div className="bg-[#FFFFFF] border border-[#E2E5EA] rounded-sm p-6 space-y-2.5 h-full">
+                    <div className="flex items-center gap-2.5">
+                      <Check
+                        className="w-4 h-4 text-[#C68401] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <h3 className="font-display text-xl text-[#012549]">
+                        {cap.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#4B5563] leading-relaxed">
+                      {cap.summary}
+                    </p>
                   </div>
+                </RevealStaggerItem>
+              )
+            )}
+          </div>
+
+          {CONFIRMED_CAPABILITIES.filter((cap) => cap.category === "upvc").map(
+            (cap) => (
+              <div
+                key={cap.id}
+                className="bg-[#FFFFFF] border border-[#C68401]/40 rounded-sm p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+              >
+                <div className="space-y-2 max-w-3xl">
+                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#9A6500]">
+                    Fenestration & Installation Division
+                  </span>
+                  <h3 className="font-display text-2xl text-[#012549]">
+                    {cap.title}
+                  </h3>
                   <p className="text-sm text-[#4B5563] leading-relaxed">
                     {cap.summary}
                   </p>
                 </div>
-              </RevealStaggerItem>
-            ))}
-          </div>
+                <Link
+                  href="/upvc-windows-doors"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 bg-[#012549] text-white text-sm font-medium rounded-sm hover:bg-[#001B36] shrink-0"
+                >
+                  <span>Explore uPVC Systems</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+            )
+          )}
         </div>
       </section>
 
-      {/* Working Approach */}
+      {/* Studio Visit & Consultation Expectations */}
       <section className="bg-[#012549] text-white py-16 md:py-24">
         <div className="max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 space-y-12">
           <SectionHeading
             tone="dark"
-            title="Our Working Process"
-            subtitle="Clear milestones from initial floor-plan study to clean site handover."
+            title="What to Expect at Our Marudhamalai Adivaram Studio"
+            subtitle="A practical, direct consultation focused on room proportions, finish samples, and masonry openings."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {WORKING_PROCESS.map((stage, idx) => (
-              <RevealStaggerItem key={stage.step} index={idx} stepMs={65}>
-                <div className="border-t border-white/20 pt-5 space-y-2">
-                  <span className="text-xs font-semibold tracking-[0.18em] text-[#F0B429] tabular-nums">
-                    STEP {stage.step}
-                  </span>
-                  <h3 className="font-display text-xl text-white">
-                    {stage.title}
-                  </h3>
-                  <p className="text-sm text-white/80 leading-relaxed">
-                    {stage.description}
-                  </p>
-                </div>
-              </RevealStaggerItem>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <RevealStaggerItem index={0}>
+              <div className="border-t border-white/20 pt-5 space-y-2">
+                <span className="text-xs font-semibold tracking-[0.18em] text-[#F0B429]">
+                  01 • FLOOR PLANS & SCOPE
+                </span>
+                <h3 className="font-display text-xl text-white">
+                  Review Your Floor Plan Together
+                </h3>
+                <p className="text-sm text-white/80 leading-relaxed">
+                  Bring builders&apos; drawings or site photos so we can map
+                  kitchen flow, storage depth, and opening clearances accurately.
+                </p>
+              </div>
+            </RevealStaggerItem>
+            <RevealStaggerItem index={1}>
+              <div className="border-t border-white/20 pt-5 space-y-2">
+                <span className="text-xs font-semibold tracking-[0.18em] text-[#F0B429]">
+                  02 • MATERIAL & OPENING SAMPLES
+                </span>
+                <h3 className="font-display text-xl text-white">
+                  Inspect Finishes & Window Configurations
+                </h3>
+                <p className="text-sm text-white/80 leading-relaxed">
+                  Compare laminates, veneers, and colour tones alongside sliding
+                  and casement uPVC frame arrangements in person.
+                </p>
+              </div>
+            </RevealStaggerItem>
+            <RevealStaggerItem index={2}>
+              <div className="border-t border-white/20 pt-5 space-y-2">
+                <span className="text-xs font-semibold tracking-[0.18em] text-[#F0B429]">
+                  03 • SINGLE COIMBATORE COORDINATION
+                </span>
+                <h3 className="font-display text-xl text-white">
+                  Align Interior & Window Schedules
+                </h3>
+                <p className="text-sm text-white/80 leading-relaxed">
+                  Keeping interiors and uPVC under one team avoids sill-height
+                  clashes, kitchen window conflicts, and unnecessary rework.
+                </p>
+              </div>
+            </RevealStaggerItem>
           </div>
 
           <div className="pt-6 border-t border-white/15 flex flex-wrap items-center gap-6 text-sm text-white/85">

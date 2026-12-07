@@ -11,7 +11,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  distDir: "dist",
   images: {
     formats: ["image/avif", "image/webp"],
   },

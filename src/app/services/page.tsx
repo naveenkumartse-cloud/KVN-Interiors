@@ -156,6 +156,77 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Direct Division Comparison & Combined Coordination */}
+      <section className="bg-[#FAF8F5] py-14 md:py-20 border-b border-[#E2E5EA]">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 space-y-10">
+          <SectionHeading
+            title="Comparing KVN's Two Service Divisions"
+            subtitle="Choose one dedicated service or coordinate both under the same Coimbatore team."
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-[#FFFFFF] border border-[#E2E5EA] rounded-sm p-6 space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6500]">
+                01. Home Interiors
+              </span>
+              <h3 className="font-display text-xl text-[#012549]">
+                Best for Full Rooms & Kitchens
+              </h3>
+              <p className="text-sm text-[#4B5563] leading-relaxed">
+                Ideal when planning a modular kitchen, wardrobe layouts, space
+                planning, colour palettes, or home and small commercial
+                renovations.
+              </p>
+              <Link
+                href="/contact?service=interiors"
+                className="inline-flex items-center text-sm font-semibold text-[#012549] hover:text-[#9A6500] pt-1"
+              >
+                Plan Home Interiors →
+              </Link>
+            </div>
+
+            <div className="bg-[#FFFFFF] border border-[#E2E5EA] rounded-sm p-6 space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6500]">
+                02. uPVC Windows & Doors
+              </span>
+              <h3 className="font-display text-xl text-[#012549]">
+                Best for Openings & Replacements
+              </h3>
+              <p className="text-sm text-[#4B5563] leading-relaxed">
+                Ideal for new window or terrace sliding door installations,
+                casement bays, fixed glazing, or neat replacement of existing
+                frames.
+              </p>
+              <Link
+                href="/contact?service=upvc"
+                className="inline-flex items-center text-sm font-semibold text-[#012549] hover:text-[#9A6500] pt-1"
+              >
+                Plan uPVC Openings →
+              </Link>
+            </div>
+
+            <div className="bg-[#012549] text-white rounded-sm p-6 space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F0B429]">
+                03. Combined Scope
+              </span>
+              <h3 className="font-display text-xl text-white">
+                Seamless Single-Studio Coordination
+              </h3>
+              <p className="text-sm text-white/80 leading-relaxed">
+                Coordinating cabinetry, curtain pelmets, and window openings
+                together avoids awkward sill clashes and reduces site handoffs.
+              </p>
+              <Link
+                href="/contact?service=both"
+                className="inline-flex items-center text-sm font-semibold text-[#F0B429] hover:underline pt-1"
+              >
+                Enquire for Both →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <EnquiryCtaBand />
     </>
   );

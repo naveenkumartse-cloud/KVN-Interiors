@@ -43,7 +43,7 @@
 │   ├── components/
 │   │   ├── layout/                # SiteHeader, SiteFooter, MobileActionBar
 │   │   ├── home/                  # HeroCarousel, DualShowcase, ProjectShowcase, ProcessGuideSection, TestimonialsBand, AboutStoryBand, EnquiryCtaBand
-│   │   ├── interactive/           # UpvcProfileViewer, StudioDesignerGuide, AmbientAudioControl
+│   │   ├── interactive/           # UpvcProfileViewer, InteriorHotspotExplorer, AmbientAudioControl
 │   │   ├── portfolio/             # PortfolioExplorer, ProjectCard
 │   │   ├── contact/               # EnquiryForm
 │   │   └── ui/                    # Reusable SectionHeading, BrandLink, ProvenanceBadge
@@ -62,5 +62,5 @@
 ## 3. Rendering & Data Flow
 
 - **Server Components by Default:** Every page, metadata export, footer, capability list, and project lookup renders on the server for minimal JS payload and instant First Contentful Paint.
-- **Targeted Client Boundaries:** Only `SiteHeader` (mobile drawer), `HeroCarousel`, `PortfolioExplorer`, `EnquiryForm`, `UpvcProfileViewer`, `StudioDesignerGuide`, and `AmbientAudioControl` run `'use client'`.
+- **Targeted Client Boundaries:** Only `SiteHeader` (mobile drawer), `HeroCarousel`, `InteriorHotspotExplorer`, `PortfolioExplorer`, `ProjectGalleryViewer`, `EnquiryForm`, `UpvcProfileViewer`, `MotionPrimitives` / `RouteTransitionShell`, and `AmbientAudioControl` run `'use client'`.
 - **No Database / No CMS / No Auth:** All verified business info and showcase records live in strongly typed TypeScript modules under `src/data/`.

@@ -78,13 +78,14 @@ export default function PrivacyPage() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-[#E2E5EA]">
+          <div className="pt-4 border-t border-[#E2E5EA] flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/contact"
               className="text-sm font-semibold text-[#012549] hover:text-[#9A6500]"
             >
               Return to Contact & Enquiry →
             </Link>
+            <span className="text-xs text-[#4B5563]">Updated December 2026</span>
           </div>
         </div>
       </div>

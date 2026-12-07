@@ -91,6 +91,8 @@ function getReducedMotionServerSnapshot() {
 
 export function HeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
+  // Only slide 0 renders eagerly on initial load to protect LCP & mobile bandwidth.
+  const [mountedIndices, setMountedIndices] = useState<readonly number[]>([0]);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -102,11 +104,19 @@ export function HeroCarousel() {
   const [liveMode, setLiveMode] = useState<"off" | "polite">("off");
   const touchStartX = useRef<number | null>(null);
 
-  const goToSlide = useCallback((nextIndex: number, announce = true) => {
-    const wrapped = (nextIndex + HERO_SLIDES.length) % HERO_SLIDES.length;
-    setLiveMode(announce ? "polite" : "off");
-    setActiveIndex(wrapped);
+  const ensureMounted = useCallback((idx: number) => {
+    setMountedIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
   }, []);
+
+  const goToSlide = useCallback(
+    (nextIndex: number, announce = true) => {
+      const wrapped = (nextIndex + HERO_SLIDES.length) % HERO_SLIDES.length;
+      ensureMounted(wrapped);
+      setLiveMode(announce ? "polite" : "off");
+      setActiveIndex(wrapped);
+    },
+    [ensureMounted]
+  );
 
   const nextSlide = useCallback(
     (announce = true) => goToSlide(activeIndex + 1, announce),
@@ -125,7 +135,13 @@ export function HeroCarousel() {
 
     const timer = window.setInterval(() => {
       setLiveMode("off");
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % HERO_SLIDES.length;
+        setMountedIndices((list) =>
+          list.includes(next) ? list : [...list, next]
+        );
+        return next;
+      });
     }, AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
@@ -168,9 +184,12 @@ export function HeroCarousel() {
       }}
       className="relative w-full min-h-[78dvh] md:min-h-[84dvh] lg:min-h-[88dvh] bg-[#012549] overflow-hidden flex items-end"
     >
-      {/* Background Slides */}
+      {/* Background Slides (Deferred until active or visited) */}
       {HERO_SLIDES.map((slide, idx) => {
         const isCurrent = idx === activeIndex;
+        const shouldMount = isCurrent || mountedIndices.includes(idx);
+        if (!shouldMount) return null;
+
         return (
           <div
             key={slide.id}
@@ -201,7 +220,7 @@ export function HeroCarousel() {
         );
       })}
 
-      {/* Foreground Content + Integrated Hero Designer Scene */}
+      {/* Foreground Content */}
       <div className="relative z-10 w-full max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 pt-20 pb-12 md:pb-16 lg:pb-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div

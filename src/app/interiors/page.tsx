@@ -7,6 +7,8 @@ import { SITE_MEDIA } from "@/data/media";
 import { PORTFOLIO_PROJECTS } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/seo";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Interior3DExperience } from "@/components/interactive/Interior3DExperience";
+import { InteriorHotspotExplorer } from "@/components/interactive/InteriorHotspotExplorer";
 import { EnquiryCtaBand } from "@/components/home/EnquiryCtaBand";
 import {
   ImageReveal,
@@ -74,8 +76,8 @@ export default function InteriorsPage() {
             <ImageReveal>
               <div className="relative aspect-[16/10] rounded-sm overflow-hidden border border-white/15">
                 <Image
-                  src={SITE_MEDIA.heroKitchen.src}
-                  alt={SITE_MEDIA.heroKitchen.alt}
+                  src={SITE_MEDIA.showcaseInteriors.src}
+                  alt={SITE_MEDIA.showcaseInteriors.alt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -112,6 +114,30 @@ export default function InteriorsPage() {
               </RevealStaggerItem>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Interactive 3D Kitchen & Space Model */}
+      <section className="bg-[#FAF8F5] py-16 md:py-24 border-b border-[#E2E5EA]">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 space-y-10">
+          <SectionHeading
+            title="Walk Through a 3D Modular Kitchen"
+            subtitle="Orbit the island, open upper storage and pull-out drawers, and compare natural daylight with warm evening task lighting."
+          />
+
+          <Interior3DExperience />
+        </div>
+      </section>
+
+      {/* Interactive Room & Material Reference Explorer */}
+      <section className="bg-[#FFFFFF] py-16 md:py-24 border-b border-[#E2E5EA]">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-8 lg:px-12 space-y-10">
+          <SectionHeading
+            title="Inside Our Spatial & Finish Planning"
+            subtitle="Inspect how cabinetry zoning, task lighting, and room circulation come together across kitchen, living, and bedroom spaces."
+          />
+
+          <InteriorHotspotExplorer />
         </div>
       </section>
 

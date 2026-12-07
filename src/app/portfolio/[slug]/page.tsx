@@ -92,13 +92,42 @@ export default async function PortfolioDetailPage({
 
           {/* Verified Scope & Overview Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-4">
-            <RevealText delayMs={60} className="lg:col-span-7 space-y-4">
-              <h2 className="font-display text-2xl md:text-3xl text-[#012549]">
-                Design & Installation Overview
-              </h2>
-              <p className="text-base text-[#4B5563] leading-relaxed max-w-[60ch]">
-                {project.narrative}
-              </p>
+            <RevealText delayMs={40} className="lg:col-span-7 space-y-6">
+              <div className="space-y-4">
+                <h2 className="font-display text-2xl md:text-3xl text-[#012549]">
+                  Design & Installation Overview
+                </h2>
+                <p className="text-base text-[#4B5563] leading-relaxed max-w-[60ch]">
+                  {project.narrative}
+                </p>
+              </div>
+
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#E2E5EA] text-sm">
+                <div className="bg-[#FAF8F5] border border-[#E2E5EA] rounded-sm p-4 space-y-1">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-[#9A6500]">
+                    Service Division
+                  </dt>
+                  <dd className="font-medium text-[#012549]">
+                    {project.categoryLabel}
+                  </dd>
+                </div>
+                <div className="bg-[#FAF8F5] border border-[#E2E5EA] rounded-sm p-4 space-y-1">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-[#9A6500]">
+                    Primary Focus
+                  </dt>
+                  <dd className="font-medium text-[#012549]">
+                    {project.subcategory}
+                  </dd>
+                </div>
+                <div className="bg-[#FAF8F5] border border-[#E2E5EA] rounded-sm p-4 space-y-1">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-[#9A6500]">
+                    Space Context
+                  </dt>
+                  <dd className="font-medium text-[#012549]">
+                    {project.spaceContext}
+                  </dd>
+                </div>
+              </dl>
             </RevealText>
 
             <RevealText

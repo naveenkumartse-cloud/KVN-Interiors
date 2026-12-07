@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description:
+    "The requested page could not be found on the KVN Interiors website.",
+};
 
 export default function NotFound() {
   return (
@@ -29,8 +36,14 @@ export default function NotFound() {
             />
           </Link>
           <Link
-            href="/contact"
+            href="/portfolio"
             className="inline-flex items-center min-h-[46px] px-6 border border-[#012549] text-[#012549] text-sm font-medium rounded-sm hover:bg-[#FFFFFF]"
+          >
+            View Portfolio
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex items-center min-h-[46px] px-6 border border-[#E2E5EA] bg-[#FFFFFF] text-[#012549] text-sm font-medium rounded-sm hover:border-[#012549]"
           >
             Contact Studio
           </Link>

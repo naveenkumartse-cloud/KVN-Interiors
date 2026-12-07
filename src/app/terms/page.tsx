@@ -30,7 +30,9 @@ export default function TermsPage() {
               Content and visual showcases on this website introduce{" "}
               {BUSINESS.name}&apos;s two service areas—Home Interiors & Modular
               Kitchens, and uPVC Windows & Doors / Installation—for
-              informational and consultation purposes.
+              informational and consultation purposes. Visual scenes are
+              architectural planning studies unless explicitly marked as
+              completed studio photography.
             </p>
           </div>
 
@@ -58,13 +60,14 @@ export default function TermsPage() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-[#E2E5EA]">
+          <div className="pt-4 border-t border-[#E2E5EA] flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/"
               className="text-sm font-semibold text-[#012549] hover:text-[#9A6500]"
             >
               Return to Homepage →
             </Link>
+            <span className="text-xs text-[#4B5563]">Updated December 2026</span>
           </div>
         </div>
       </div>
